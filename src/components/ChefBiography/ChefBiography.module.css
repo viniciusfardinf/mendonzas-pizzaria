@@ -1,55 +1,55 @@
 /* src/components/ChefBiography/ChefBiography.module.css */
 
 .biographySection {
-    padding: 4rem 0;
-    background-color: var(--background-light);
-    text-align: center; /* Para centralizar o título da seção */
+    padding: var(--spacing-xxl) 0 var(--spacing-xl);
+    text-align: center; /* centraliza o título da seção */
 }
 
-/* Estilo base para cada bloco de conteúdo imagem/texto */
+/* Bloco imagem + texto */
 .biographyContentBlock {
     display: flex;
-    flex-wrap: wrap; /* Permite quebrar linha em mobile */
-    align-items: center; /* Alinha itens verticalmente no centro */
-    justify-content: center; /* Centraliza o bloco se ele não ocupar toda a largura */
-    gap: 3rem; /* Espaçamento entre imagem e texto */
-    margin-top: 3rem; /* Espaço entre os blocos e abaixo do título */
-    max-width: 1000px; /* Limita a largura do bloco */
-    margin-left: auto; /* Centraliza o bloco na página */
-    margin-right: auto;
-    text-align: left; /* Garante que o texto se alinhe à esquerda por padrão dentro do bloco */
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem auto 0;
+    max-width: 1000px;
+    padding: 0 var(--spacing-md);
+    text-align: left;
+}
+
+.biographyContentBlock:first-of-type {
+    margin-top: 0;
 }
 
 /* Variação para imagem à direita (texto à esquerda) */
 .imageRight {
-    flex-direction: row-reverse; /* Inverte a ordem para imagem ir para a direita */
+    flex-direction: row-reverse;
 }
 
-
 .chefImageContainer {
-    flex-shrink: 0; /* Impede que a imagem encolha */
-    max-width: 40%; /* A imagem ocupa 40% do bloco em desktop */
-    border-radius: var(--border-radius);
+    flex: 0 0 40%;
+    border-radius: var(--border-radius-lg);
     overflow: hidden;
-    box-shadow: var(--box-shadow);
+    box-shadow: var(--shadow-md);
 }
 
 .chefImage {
-    width: 100%;
-    height: 400px; /* Altura fixa para as imagens de biografia em desktop */
-    object-fit: cover; /* Garante que preencha sem distorcer */
     display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+    object-position: center 30%; /* rosto fica no terço de cima das fotos */
 }
 
 .chefText {
-    flex-grow: 1; /* Permite que o texto ocupe o espaço restante */
-    max-width: 55%; /* Texto ocupa 55% do bloco em desktop */
+    flex: 1 1 auto;
 }
 
 .chefText p {
     font-size: 1.1rem;
     line-height: 1.7;
-    color: var(--text-color);
+    color: var(--color-text-dark);
     margin-bottom: 1rem;
 }
 
@@ -57,48 +57,57 @@
     margin-bottom: 0;
 }
 
-/* Media Queries para Chef Biography Section */
-@media (max-width: 768px) {
-    .biographyContentBlock {
-        flex-direction: column; /* Empilha imagem e texto em mobile */
-        gap: 1.5rem; /* Espaçamento entre imagem e texto DENTRO do bloco */
-        padding: 0 1.5rem; /* Padding lateral para o bloco */
-        margin-top: 3rem; /* Espaçamento vertical MAIOR entre os blocos no mobile */ /* ALTERADO */
-        text-align: center; /* Centraliza o texto e a imagem em mobile */
-    }
-
-    /* Para o bloco com imagem à direita, no mobile, garantimos a imagem no topo */
-    .imageRight {
-        flex-direction: column; /* ALTERADO: Forçamos column (imagem acima texto) para mobile em ambos os tipos de bloco */
-    }
-
-    .chefImageContainer {
-        max-width: 90%; /* Imagem ocupa 90% da largura da tela */
-        height: 250px; /* Altura fixa para a imagem em mobile */
-    }
-    
-    .chefImage {
-        object-position: center; /* Centraliza o foco da imagem */
-    }
-
-    .chefText {
-        max-width: 100%; /* Texto ocupa a largura total */
-        text-align: center; /* Centraliza o texto em mobile */
-    }
-    .chefText p {
-        font-size: 1rem;
-    }
+/* Botão "Ler a história completa": só existe no celular */
+.readMore {
+    display: none;
 }
 
-@media (max-width: 480px) {
-    .biographyContentBlock {
-        gap: 1rem;
-        margin-top: 2.5rem; /* ALTERADO: Ajusta espaçamento vertical para celulares muito pequenos */
+@media (max-width: 768px) {
+    .biographySection {
+        padding: var(--spacing-xl) 0 var(--spacing-lg);
     }
+
+    .biographyContentBlock,
+    .imageRight {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-xl);
+    }
+
+    /* Foto em largura total, inteira, com cantos arredondados */
     .chefImageContainer {
-        height: 200px; /* Altura menor para celulares muito pequenos */
+        flex-basis: auto;
+        width: 100%;
     }
+
+    /* Texto alinhado à esquerda para leitura confortável */
     .chefText p {
-        font-size: 0.95rem;
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .collapsed {
+        display: none;
+    }
+
+    .readMore {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: var(--spacing-lg);
+        padding: 0 var(--spacing-lg);
+        border: 1.5px solid rgba(var(--color-text-dark-rgb), 0.3);
+        border-radius: var(--border-radius-pill);
+        color: var(--color-text-dark);
+        font-weight: 500;
+        font-size: 1rem;
+        background-color: #FFFFFF;
+    }
+
+    .readMore:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
     }
 }

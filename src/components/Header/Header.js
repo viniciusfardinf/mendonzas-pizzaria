@@ -6,12 +6,36 @@ import styles from './Header.module.css';
 import logo from '../../assets/logo.webp';
 import { WHATSAPP_URL } from '../../config/contact';
 
+// Cardápio primeiro: é o que a maioria das pessoas procura
+const NAV_LINKS = [
+  { id: 'menu', label: 'Cardápio' },
+  { id: 'biografia', label: 'Biografia' },
+  { id: 'contato', label: 'Contato' },
+];
+
+// A seção atual é a última cujo topo já passou de 40% da altura da tela
+// (ou o rodapé, quando a página chegou ao fim).
+function findCurrentSection() {
+  const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  if (nearBottom) return 'contato';
+  let current = null;
+  ['biografia', 'menu', 'contato'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = id;
+  });
+  return current;
+}
+
 function Header() {
   // Transparente sobre o hero; ganha fundo sólido depois que o hero sai da tela.
   const [scrolled, setScrolled] = useState(false);
+  const [currentSection, setCurrentSection] = useState(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => {
+      setScrolled(window.scrollY > window.innerHeight * 0.6);
+      setCurrentSection(findCurrentSection());
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -26,9 +50,17 @@ function Header() {
 
         <nav className={styles.mainNav} aria-label="Principal">
           <ul>
-            <li><a href="#biografia" className={styles.navLink}>Biografia</a></li>
-            <li><a href="#menu" className={styles.navLink}>Cardápio</a></li>
-            <li><a href="#contato" className={styles.navLink}>Contato</a></li>
+            {NAV_LINKS.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={`${styles.navLink} ${currentSection === id ? styles.current : ''}`}
+                  aria-current={currentSection === id ? 'location' : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
           <a
             href={WHATSAPP_URL}

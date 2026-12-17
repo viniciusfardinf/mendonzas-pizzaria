@@ -49,6 +49,15 @@
 
   /* Larguras máximas */
   --container-max-width: 1200px;
+
+  /* Altura do header fixo depois do hero (a faixa de abas do cardápio gruda logo abaixo) */
+  --header-height: 60px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
 }
 
 /* Reset Básico para Consistência */
@@ -65,7 +74,7 @@ html {
 
 /* O header é fixo: ao pular para uma seção pelo menu, o título não fica escondido atrás dele */
 [id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: calc(var(--header-height) + 12px);
 }
 
 body {
@@ -114,4 +123,11 @@ button {
     text-align: center;
     margin-bottom: var(--spacing-xl);
     color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.25rem;
+        margin-bottom: var(--spacing-lg);
+    }
 }

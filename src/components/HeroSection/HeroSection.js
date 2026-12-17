@@ -19,7 +19,7 @@ function HeroSection() {
       <div className={styles.heroContent}>
         <h1>1º LUGAR: A MELHOR PIZZA CAPIXABA!</h1>
         <p>Reconhecida pela PanShow Gastronomia, a Mendonza’s Pizzaria conquistou o primeiro lugar com uma pizza que traduz nossa paixão pela gastronomia. Um reconhecimento que celebra dedicação, técnica, criatividade e o compromisso de levar até você uma experiência verdadeiramente única.</p>
-        <div className={styles.heroActions}>
+        <div id="hero-pedido" className={styles.heroActions}>
           <a href={WHATSAPP_URL} className={styles.heroButton} target="_blank" rel="noopener noreferrer">
             <FaWhatsapp aria-hidden="true" />
             Pedir pelo WhatsApp

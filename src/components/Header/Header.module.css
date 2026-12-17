@@ -15,7 +15,7 @@
 }
 
 .scrolled {
-  background-color: rgba(17, 17, 17, 0.96);
+  background-color: #111111;
   padding: var(--spacing-sm) 0;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-md);
 }
@@ -78,6 +78,11 @@
 
 .navLink:hover {
   color: var(--color-text-light);
+  border-bottom-color: rgba(var(--color-text-light-rgb), 0.5);
+}
+
+/* Seção em que a pessoa está: sublinhado dourado */
+.navLink.current {
   border-bottom-color: var(--color-secondary);
 }
 

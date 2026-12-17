@@ -1,212 +1,190 @@
 /*
  * Arquivo CSS para o componente MenuSection
- *
- * Variáveis globais assumidas de GlobalStyles.css:
- * --color-primary, --color-secondary, --color-text-dark, --color-text-light,
- * --border-radius-md, --border-radius-pill, --shadow-sm, --shadow-md, --shadow-lg,
- * --transition-speed-normal,
- * --spacing-xs, --spacing-sm, --spacing-md, --spacing-lg, --spacing-xl, --spacing-xxl,
- * --font-family-heading, --font-family-body, --container-max-width,
- * --color-primary-rgb (para uso com rgba, se necessário)
+ * Variáveis globais em src/styles/GlobalStyles.css
  */
 
 .menuSection {
-  padding: var(--spacing-xxl) 0; /* Padding vertical generoso */
-  background-color: transparent; /* Fundo transparente, pode ser mudado */
-  color: var(--color-text-dark); /* Cor padrão do texto */
-  position: relative; /* Para posicionar elementos filhos */
-  overflow: hidden; /* Garante que nada transborde */
-  text-align: center; /* Centraliza o conteúdo dentro da seção */
-}
-
-/* Garante que o conteúdo da seção fique acima de quaisquer elementos de fundo */
-.menuSection > * {
+  padding: var(--spacing-xl) 0 var(--spacing-xxl);
+  background-color: transparent;
+  color: var(--color-text-dark);
   position: relative;
-  z-index: 1;
+  /* Sem overflow: hidden aqui: ele impediria a faixa de abas de grudar no topo */
+  text-align: center;
 }
 
-/* Estilos para o contêiner dos botões de categoria */
-.categoryButtons {
+.menuTitle {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ---------- Faixa de categorias ----------
+   Fica grudada logo abaixo do header enquanto a pessoa rola o cardápio.
+   Trilho cinza rebaixado; a aba ativa é uma tampa branca elevada com um ponto dourado. */
+.categoryBar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 50;
+  padding: var(--spacing-sm) 0;
+  background-color: rgba(240, 242, 245, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(var(--color-text-dark-rgb), 0.08);
   display: flex;
-  flex-wrap: wrap; /* Permite que os botões quebrem linha */
-  justify-content: center; /* Centraliza os botões */
-  gap: var(--spacing-lg); /* Espaçamento entre os botões */
-  margin-bottom: var(--spacing-xl); /* Espaço abaixo dos botões */
-  max-width: var(--container-max-width); /* Limita a largura do contêiner */
-  margin-left: auto; /* Centraliza o contêiner */
-  margin-right: auto; /* Centraliza o contêiner */
-  padding: 0 var(--spacing-md); /* Padding horizontal para evitar que os botões colem nas bordas da tela */
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Estilos individuais para os botões de categoria */
+.categoryBar::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryTrack {
+  display: flex;
+  gap: var(--spacing-xxs);
+  flex-shrink: 0;
+  margin: 0 auto;
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-pill);
+  background-color: #E3E6EA;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
 .categoryButton {
-  background-color: var(--color-primary);
-  color: var(--color-text-light);
-  border: 2px solid var(--color-primary); /* Borda com a cor primária */
-  border-radius: var(--border-radius-pill); /* Bordas arredondadas (formato pílula) */
-  padding: var(--spacing-sm) var(--spacing-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  border-radius: var(--border-radius-pill);
+  background-color: transparent;
+  color: rgba(var(--color-text-dark-rgb), 0.75);
   font-family: var(--font-family-body);
-  font-size: 1.1rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all var(--transition-speed-normal) ease; /* Transição suave para hover/active */
-  box-shadow: var(--shadow-sm); /* Sombra sutil */
-  cursor: pointer; /* Indica que é clicável */
-  white-space: nowrap; /* Impede que o texto do botão quebre linha */
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--transition-speed-fast) ease, color var(--transition-speed-fast) ease;
+}
+
+/* Ponto apagado em todas as abas; acende em dourado na ativa */
+.categoryButton::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(var(--color-text-dark-rgb), 0.25);
+  transition: background-color var(--transition-speed-fast) ease, box-shadow var(--transition-speed-fast) ease;
 }
 
 .categoryButton:hover {
-  background-color: var(--color-secondary);
   color: var(--color-text-dark);
-  border-color: var(--color-secondary);
-  transform: translateY(-3px); /* Efeito de elevação ao passar o mouse */
-  box-shadow: var(--shadow-md); /* Sombra um pouco mais forte */
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Estilo para o botão de categoria ativo (selecionado) */
 .categoryButton.active {
+  background-color: #FFFFFF;
+  color: var(--color-text-dark);
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 0 rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.categoryButton.active::before {
   background-color: var(--color-secondary);
-  color: var(--color-text-dark);
-  border-color: var(--color-secondary);
-  box-shadow: var(--shadow-md);
-  pointer-events: none; /* Desabilita cliques adicionais no botão ativo */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 5px rgba(var(--color-secondary-rgb), 0.7);
 }
 
-/* Estilos para as seções de categoria individuais (que contêm os itens do menu) */
+.categoryButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Lista de itens ---------- */
+.menuItems {
+  padding-top: var(--spacing-lg);
+}
+
 .menuCategory {
-  margin-bottom: 5rem; /* Espaço abaixo de cada categoria */
-  max-width: var(--container-max-width); /* Limita a largura da seção */
-  margin-left: auto; /* Centraliza a seção */
-  margin-right: auto; /* Centraliza a seção */
-  padding: 0; /* Remove padding padrão, o grid tem padding */
-  border-radius: var(--border-radius-md); /* Bordas arredondadas */
+  max-width: var(--container-max-width);
+  margin: 0 auto;
 }
 
-/* Estilo para o título de cada categoria (ex: "PIZZAS SALGADAS") */
-.categoryTitle {
-  font-family: var(--font-family-heading);
-  font-size: 2.8rem;
-  color: var(--color-text-dark);
-  margin-bottom: var(--spacing-lg); /* Espaço abaixo do título */
-  text-align: center;
-  position: relative; /* Para posicionar o ::after */
-  padding-bottom: var(--spacing-sm); /* Espaço para a linha decorativa */
-}
-
-/* Linha decorativa abaixo do título da categoria */
-.categoryTitle::after {
-  content: '';
+.visuallyHidden {
   position: absolute;
-  width: 80px;
-  height: 4px;
-  background-color: var(--color-primary);
-  left: 50%;
-  transform: translateX(-50%); /* Centraliza a linha */
-  bottom: 0;
-  border-radius: var(--border-radius-sm);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* GRID de ITENS do Menu (cards individuais) */
 .menuItemsGrid {
   display: grid;
-  /* Colunas responsivas: auto-fit para preencher o espaço, minmax para controle de tamanho */
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--spacing-xl); /* Espaçamento entre os cards */
-  padding: var(--spacing-xl); /* Padding interno do grid para não colar nas bordas */
-  justify-content: center; /* Centraliza os itens no grid */
+  gap: var(--spacing-xl);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  justify-content: center;
 }
 
 /* Estilos para as mensagens de erro/sem itens */
 .errorMessage, .noItemsMessage {
   color: var(--color-text-dark);
-  background-color: #ffe0e0; /* Fundo claro com tom avermelhado para erro */
+  background-color: #ffe0e0;
   padding: var(--spacing-md);
   border-radius: var(--border-radius-md);
   text-align: center;
   font-weight: bold;
-  margin: var(--spacing-md) auto; /* Centraliza a mensagem */
+  margin: var(--spacing-md) auto;
   max-width: 600px;
-  border: 1px solid var(--color-primary); /* Borda para destaque */
+  border: 1px solid var(--color-primary);
 }
 
-/* -------------------- Media Queries para Responsividade -------------------- */
+/* -------------------- Responsividade -------------------- */
 
 @media (max-width: 1024px) {
-  .menuSection {
-    padding: var(--spacing-xxl) 0; /* Mantido o padding, ajuste conforme necessário */
-  }
-  .categoryButtons {
-    gap: var(--spacing-md);
-    padding: 0 var(--spacing-md);
-  }
-  .categoryButton {
-    font-size: 1rem;
-    padding: var(--spacing-sm) var(--spacing-md);
-  }
-  .menuCategory {
-    margin-bottom: 4rem;
-  }
-  .categoryTitle {
-    font-size: 2.5rem;
-  }
   .menuItemsGrid {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: var(--spacing-lg);
-    padding: var(--spacing-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
   }
 }
 
 @media (max-width: 768px) {
   .menuSection {
-    padding: var(--spacing-lg) 0;
+    padding: var(--spacing-md) 0 var(--spacing-xl);
   }
-  .categoryButtons {
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-lg);
-    padding: 0 var(--spacing-sm);
+  .menuTitle {
+    margin-bottom: var(--spacing-md);
   }
-  .categoryButton {
-    font-size: 0.95rem;
-    padding: var(--spacing-xs) var(--spacing-sm);
+  /* No celular a faixa rola para o lado; um degradê à direita indica que tem mais */
+  .categoryBar {
+    padding: var(--spacing-sm) var(--spacing-md);
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
   }
-  .menuCategory {
-    margin-bottom: 3rem;
+  .categoryTrack {
+    margin: 0;
   }
-  .categoryTitle {
-    font-size: 2.2rem;
+  .categoryBar::after {
+    /* respiro no fim da rolagem para a última aba sair do degradê */
+    content: '';
+    flex: 0 0 var(--spacing-xl);
+  }
+  .menuItems {
+    padding-top: var(--spacing-md);
   }
   .menuItemsGrid {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: var(--spacing-md);
-    padding: var(--spacing-md);
+    padding: 0 var(--spacing-md);
   }
 }
 
 @media (max-width: 480px) {
-  .menuSection {
-    padding: var(--spacing-md) 0;
-  }
-  .categoryButtons {
-    flex-direction: column; /* Botões de categoria empilhados em telas muito pequenas */
-    gap: var(--spacing-xs);
-    margin-bottom: var(--spacing-md);
-    padding: 0 var(--spacing-xs);
-  }
-  .categoryButton {
-    font-size: 0.95rem;
-    width: 100%; /* Botões de categoria ocupam a largura total */
-    padding: var(--spacing-sm);
-  }
-  .menuCategory {
-    margin-bottom: 2rem;
-  }
-  .categoryTitle {
-    font-size: 1.8rem;
-  }
   .menuItemsGrid {
-    grid-template-columns: 1fr; /* Apenas uma coluna em telas muito pequenas */
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm);
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-md);
   }
 }
