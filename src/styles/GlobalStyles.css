@@ -63,6 +63,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* O header é fixo: ao pular para uma seção pelo menu, o título não fica escondido atrás dele */
+[id] {
+  scroll-margin-top: 72px;
+}
+
 body {
   font-family: var(--font-family-body);
   color: var(--color-text-dark);

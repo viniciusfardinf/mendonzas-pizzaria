@@ -74,9 +74,50 @@
     line-height: 1.5;
 }
 
-/* ESTILO PARA O BOTÃO "VER CARDÁPIO" */
-.heroButton { /* Classe modular para o botão */
-  display: inline-block;
+/* Botões do hero: pedir (principal) e ver cardápio (secundário) */
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.heroButton svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.heroButtonSecondary {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-light);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid rgba(var(--color-text-light-rgb), 0.85);
+  border-radius: var(--border-radius-pill);
+  font-family: var(--font-family-body);
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: background-color var(--transition-speed-fast) ease, color var(--transition-speed-fast) ease;
+}
+
+.heroButtonSecondary:hover {
+  background-color: var(--color-text-light);
+  color: var(--color-text-dark);
+}
+
+.heroButton:focus-visible,
+.heroButtonSecondary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   background-color: var(--color-primary);
   color: var(--color-text-light);
   padding: var(--spacing-md) var(--spacing-lg);
@@ -114,7 +155,8 @@
     .heroContent p {
         font-size: 1.2rem;
     }
-    .heroButton {
+    .heroButton,
+    .heroButtonSecondary {
       font-size: 1.1rem;
       padding: var(--spacing-sm) var(--spacing-lg);
     }
@@ -157,7 +199,8 @@
         font-size: 1.1rem;
         line-height: 1.4;
     }
-    .heroButton {
+    .heroButton,
+    .heroButtonSecondary {
       font-size: 1rem;
       padding: var(--spacing-sm) var(--spacing-md);
     }
@@ -173,8 +216,12 @@
     .heroContent {
         padding: 5rem var(--spacing-sm) 1.5rem;
     }
-    .heroButton {
+    .heroActions {
+      gap: var(--spacing-sm);
+    }
+    .heroButton,
+    .heroButtonSecondary {
       font-size: 0.9rem;
-      padding: var(--spacing-xs) var(--spacing-md);
+      padding: var(--spacing-sm) var(--spacing-md);
     }
 }

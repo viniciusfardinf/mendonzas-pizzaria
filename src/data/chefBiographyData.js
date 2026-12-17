@@ -1,12 +1,12 @@
 // src/data/chefBiographyData.js
 
 // Importe suas imagens do carrossel aqui
-import chefPhoto1 from '../assets/carousel/1.jpg';
-import chefPhoto2 from '../assets/carousel/2.jpg';
-import chefPhoto3 from '../assets/carousel/3.jpg';
-import chefPhoto4 from '../assets/carousel/4.jpg';
-import chefPhoto5 from '../assets/carousel/5.jpg';
-import chefPhoto6 from '../assets/carousel/6.jpg';
+import chefPhoto1 from '../assets/carousel/1.webp';
+import chefPhoto2 from '../assets/carousel/2.webp';
+import chefPhoto3 from '../assets/carousel/3.webp';
+import chefPhoto4 from '../assets/carousel/4.webp';
+import chefPhoto5 from '../assets/carousel/5.webp';
+import chefPhoto6 from '../assets/carousel/6.webp';
 
 const chefBiographyCards = [
   {

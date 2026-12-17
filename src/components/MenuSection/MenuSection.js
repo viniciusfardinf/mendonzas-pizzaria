@@ -2,13 +2,17 @@ import React, { useEffect, useState } from 'react';
 import MenuItem from '../MenuItem/MenuItem';
 import styles from './MenuSection.module.css';
 
-// --- Mapeamento de Imagens (mantém como está) ---
-// Isso importa todas as imagens de src/assets/pizzas, pizzas_doces, etc.
-const imageContext = require.context('../../assets/', true, /\.(png|jpe?g|svg)$/);
+// --- Mapeamento de Imagens ---
+// Empacota só as pastas do cardápio. As fotos estão em WebP, mas a planilha pode
+// continuar usando o caminho antigo (ex: /assets/pizzas/marguerita.jpg): a busca
+// ignora a extensão.
+const imageContext = require.context('../../assets/', true, /^\.\/(pizzas|pizzas_doces|calzones|bebidas)\/.*\.(png|jpe?g|webp|svg)$/);
+const stripExtension = (path) => path.replace(/\.[^./]+$/, '');
 const imageMap = imageContext.keys().reduce((acc, item) => {
-  acc[item.replace('./', '/assets/')] = imageContext(item); // Converte para '/assets/pizzas/presunto_queijo.jpg'
+  acc[stripExtension(item.replace('./', '/assets/'))] = imageContext(item);
   return acc;
 }, {});
+const resolveImage = (url) => (url && imageMap[stripExtension(url)]) || url;
 // --- FIM DO Mapeamento de Imagens ---
 
 function MenuSection() {
@@ -100,7 +104,7 @@ function MenuSection() {
               {categoryData.items.map(item => (
                 <MenuItem
                   key={item.id}
-                  item={{ ...item, imageUrl: imageMap[item.imageUrl] || item.imageUrl }}
+                  item={{ ...item, imageUrl: resolveImage(item.imageUrl) }}
                 />
               ))}
             </div>

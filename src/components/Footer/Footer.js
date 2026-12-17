@@ -3,6 +3,7 @@
 import React from 'react'; // Keep only this one
 import styles from './Footer.module.css';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { WHATSAPP_URL } from '../../config/contact';
 
 function Footer() {
   return (
@@ -13,7 +14,7 @@ function Footer() {
           <h4>Redes Sociais</h4>
           <p className={styles.contactText}>Entre em contato para fazer seu pedido ou tirar suas dúvidas!</p>
           <div className={styles.socialIconsFooter}>
-            <a href="https://wa.me/5528999625506?text=Ol%C3%A1%21%20Eu%20gostaria%20de%20estar%20" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <FaWhatsapp className={styles.iconFooter} />
             </a>
             <a href="https://www.instagram.com/mendonzas_pizzaria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

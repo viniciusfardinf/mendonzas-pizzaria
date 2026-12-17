@@ -113,6 +113,11 @@
 }
 
 @media (max-width: 768px) {
+  /* Espaço para o botão flutuante de pedido não cobrir o copyright */
+  .footer {
+    padding-bottom: calc(var(--spacing-xl) + 40px);
+  }
+
   .footerContainer {
     grid-template-columns: 1fr; /* Columns stack on mobile */
     text-align: center;
