@@ -1,23 +1,23 @@
 /* src/components/Header/Header.module.css */
 
-/*
-  Variáveis globais assumidas de GlobalStyles.css:
-  --color-primary, --color-secondary, --color-text-dark, --color-text-light,
-  --border-radius-md, --border-radius-pill, --shadow-sm, --shadow-md,
-  --transition-speed-normal, --spacing-xs, --spacing-sm, --spacing-md, --spacing-lg,
-  --font-family-heading, --font-family-body, --container-max-width,
-  --color-primary-rgb (para uso com rgba)
-*/
-
+/* Fixo no topo: transparente sobre o hero, fundo sólido depois dele. */
 .mainHeader {
-  background-color: transparent;
-  padding: 1.5rem 0;
-  box-shadow: none;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 101;
+  padding: var(--spacing-md) 0;
+  background-color: transparent;
+  transition: background-color var(--transition-speed-normal) ease,
+    padding var(--transition-speed-normal) ease,
+    box-shadow var(--transition-speed-normal) ease;
+}
+
+.scrolled {
+  background-color: rgba(17, 17, 17, 0.96);
+  padding: var(--spacing-sm) 0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-md);
 }
 
 .container {
@@ -30,96 +30,120 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-md);
 }
 
-/* Estilo para o LOGO da Pizzaria no Header */
 .logo {
-    font-family: var(--font-family-heading);
-    font-size: 2.5rem;
-    color: var(--color-primary);
-    text-decoration: none;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
-    transition: color var(--transition-speed-normal) ease;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  line-height: 0;
 }
 
-.logo:hover {
-    color: var(--color-secondary);
+.logo img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: width var(--transition-speed-normal) ease, height var(--transition-speed-normal) ease;
+}
+
+.scrolled .logo img {
+  width: 44px;
+  height: 44px;
+}
+
+.mainNav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
 }
 
 .mainNav ul {
   list-style: none;
   display: flex;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
 }
 
-/* Estilo para os BOTÕES DE NAVEGAÇÃO no Header */
-.navButton { /* Classe para os links do header */
-  display: inline-block;
-  background-color: rgba(var(--color-primary-rgb), 0.85);
+/* Links de texto: o único botão de destaque do header é o de pedir. */
+.navLink {
+  color: var(--color-text-light);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: var(--spacing-xs) 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-speed-fast) ease;
+}
+
+.navLink:hover {
+  color: var(--color-text-light);
+  border-bottom-color: var(--color-secondary);
+}
+
+.orderButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-primary);
   color: var(--color-text-light);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.95rem;
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--border-radius-pill);
-  text-decoration: none;
-  transition: all var(--transition-speed-normal) ease;
   box-shadow: var(--shadow-sm);
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  transition: background-color var(--transition-speed-fast) ease;
 }
 
-.navButton:hover {
-  background-color: var(--color-secondary);
-  color: var(--color-text-dark);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+.orderButton svg {
+  width: 1.15em;
+  height: 1.15em;
 }
 
-/* Media Queries para Header */
+.orderButton:hover {
+  background-color: #B02A37;
+  color: var(--color-text-light);
+}
+
+.navLink:focus-visible,
+.orderButton:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* No celular o pedido fica no botão flutuante, então o header mostra só logo e links. */
 @media (max-width: 768px) {
-    .mainHeader {
-        padding: 1rem 0;
-    }
-    .container {
-        padding: 0 var(--spacing-sm);
-    }
-    .headerContainer {
-        flex-direction: column;
-        justify-content: center;
-        gap: var(--spacing-sm);
-    }
-    .logo {
-        font-size: 2rem;
-        margin-bottom: var(--spacing-xs);
-    }
-    .mainNav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--spacing-sm);
-    }
-    .navButton {
-        font-size: 0.9rem;
-        padding: var(--spacing-xs) var(--spacing-md);
-    }
+  .mainHeader {
+    padding: var(--spacing-sm) 0;
+  }
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+  .logo img {
+    width: 44px;
+    height: 44px;
+  }
+  .scrolled .logo img {
+    width: 40px;
+    height: 40px;
+  }
+  .mainNav ul {
+    gap: var(--spacing-md);
+  }
+  .navLink {
+    font-size: 0.95rem;
+  }
+  .orderButton {
+    display: none;
+  }
 }
 
-@media (max-width: 480px) {
-    .mainHeader {
-        padding: 0.8rem 0;
-    }
-    .container {
-        padding: 0 var(--spacing-xs);
-    }
-    .headerContainer {
-        gap: var(--spacing-xs);
-    }
-    .logo {
-        font-size: 1.8rem;
-    }
-    .mainNav ul {
-        gap: var(--spacing-xs);
-    }
-    .navButton {
-        font-size: 0.8rem;
-        padding: var(--spacing-xxs) var(--spacing-sm);
-    }
+@media (max-width: 360px) {
+  .mainNav ul {
+    gap: var(--spacing-sm);
+  }
+  .navLink {
+    font-size: 0.875rem;
+  }
 }

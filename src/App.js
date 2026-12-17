@@ -7,7 +7,8 @@ import {
   ChefBiography,
   MenuSection,
   // AboutSection, // Removido: O componente AboutSection
-  Footer
+  Footer,
+  WhatsAppFloat
 } from './components';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         {/* <AboutSection /> Removido: A seção "Quem Somos" */}
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

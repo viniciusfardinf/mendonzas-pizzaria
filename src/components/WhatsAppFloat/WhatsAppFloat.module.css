@@ -1,0 +1,41 @@
+/* src/components/WhatsAppFloat/WhatsAppFloat.module.css */
+
+.floatButton {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .floatButton {
+    position: fixed;
+    right: var(--spacing-md);
+    bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom, 0px));
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 52px;
+    padding: 0 var(--spacing-lg) 0 var(--spacing-md);
+    border-radius: var(--border-radius-pill);
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .floatButton svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .floatButton:hover,
+  .floatButton:active {
+    background-color: #B02A37;
+    color: var(--color-text-light);
+  }
+
+  .floatButton:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+}

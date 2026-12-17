@@ -1,8 +1,8 @@
 import React from 'react';
 import styles from './ChefBiography.module.css';
-import chefPhoto1 from '../../assets/carousel/4.jpg'; // Foto 1: Esquerda
-import chefPhoto2 from '../../assets/carousel/5.jpg'; // Foto 2: Direita
-import chefPhoto3 from '../../assets/carousel/6.jpg'; // Foto 3: Esquerda
+import chefPhoto1 from '../../assets/carousel/4.webp'; // Foto 1: Esquerda
+import chefPhoto2 from '../../assets/carousel/5.webp'; // Foto 2: Direita
+import chefPhoto3 from '../../assets/carousel/6.webp'; // Foto 3: Esquerda
 
 function ChefBiography() {
   return (
