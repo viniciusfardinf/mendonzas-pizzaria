@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './ChefBiography.module.css';
 import chefPhoto1 from '../../assets/carousel/4.webp'; // Foto 1: Esquerda
 import chefPhoto2 from '../../assets/carousel/5.webp'; // Foto 2: Direita
 import chefPhoto3 from '../../assets/carousel/6.webp'; // Foto 3: Esquerda
 
 function ChefBiography() {
+  // No celular só o primeiro bloco aparece até a pessoa pedir a história completa
+  const [expanded, setExpanded] = useState(false);
+  const restClass = expanded ? '' : styles.collapsed;
+
   return (
     <section id="biografia" className={styles.biographySection}>
       <div className="container">
@@ -21,18 +25,18 @@ function ChefBiography() {
                 anos e nasci em Muniz Freire, no dia 06/05/2003. Venho de uma
                 família simples e humilde, mas com um coração enorme e muito
                 bondoso.
-            </p>  
+            </p>
             <p>
                 Desde pequeno, fui criado pelos meus avós, que sempre foram
                 meu alicerce. Comecei a trabalhar bem jovem, sempre correndo
                 atrás das minhas próprias coisas, sem depender de ninguém.
                 Tudo que conquistei foi com muito esforço e trabalho!
-            </p> 
+            </p>
           </div>
         </div>
 
         {/* Bloco 2: Foto Direita (5.jpg) */}
-        <div className={`${styles.biographyContentBlock} ${styles.imageRight}`}>
+        <div id="biografia-continuacao" className={`${styles.biographyContentBlock} ${styles.imageRight} ${restClass}`}>
           <div className={styles.chefImageContainer}>
             <img src={chefPhoto2} alt="Chef Thierry com forno a lenha" className={styles.chefImage} loading="lazy" />
           </div>
@@ -56,7 +60,7 @@ function ChefBiography() {
         </div>
 
         {/* Bloco 3: Foto Esquerda (6.jpg) */}
-        <div className={`${styles.biographyContentBlock}`}>
+        <div className={`${styles.biographyContentBlock} ${restClass}`}>
           <div className={styles.chefImageContainer}>
             <img src={chefPhoto3} alt="Chef Thierry no preparo" className={styles.chefImage} loading="lazy" />
           </div>
@@ -76,9 +80,19 @@ function ChefBiography() {
             <p>
                 Sejam bem-vindos e espero que sintam todo o amor e dedicação
                 que colocamos aqui!
-            </p>        
+            </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          className={styles.readMore}
+          aria-expanded={expanded}
+          aria-controls="biografia-continuacao"
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? 'Mostrar menos' : 'Ler a história completa'}
+        </button>
 
       </div>
     </section>

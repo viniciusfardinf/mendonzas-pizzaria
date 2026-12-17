@@ -21,6 +21,17 @@
     font-weight: 700;
     font-size: 1.05rem;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    transition: opacity var(--transition-speed-normal) ease, transform var(--transition-speed-normal) ease,
+      visibility 0s linear 0s;
+  }
+
+  .floatButton.hidden {
+    opacity: 0;
+    transform: translateY(16px);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--transition-speed-normal) ease, transform var(--transition-speed-normal) ease,
+      visibility 0s linear var(--transition-speed-normal);
   }
 
   .floatButton svg {
@@ -37,5 +48,12 @@
   .floatButton:focus-visible {
     outline: 2px solid var(--color-secondary);
     outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatButton,
+  .floatButton.hidden {
+    transition: none;
   }
 }
